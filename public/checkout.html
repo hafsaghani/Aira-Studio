@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | AIRA STUDIO</title>
+  <link rel="icon" type="image/png" href="/images/aira-logo.png" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/effects.css" />
+</head>
+<body>
+  <div class="top-bar"><span>Secure Checkout</span> &nbsp;|&nbsp; EasyPaisa &amp; JazzCash Payments Available</div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-grid">
+        <div>
+          <button class="mobile-toggle" id="mobile-toggle" aria-label="Menu">&#9776;</button>
+          <ul class="nav-menu" id="nav-menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/shop.html">Shop</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <a href="/" class="logo-link" aria-label="AIRA STUDIO home">
+          <img src="/images/aira-logo.png" alt="AIRA STUDIO Logo" class="brand-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <div class="brand-wordmark" style="display:none;">AIRA STUDIO<small>CUSTOM PRINTED GIFTS</small></div>
+        </a>
+        <div class="header-icons">
+          <a href="/shop.html" class="icon-action">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 3rem 0;">
+    <div class="section-head" style="margin-bottom:2rem;">
+      <h1 style="font-size:2.6rem; margin-bottom:0.4rem;">Checkout</h1>
+      <p>Place your order using EasyPaisa or JazzCash.</p>
+    </div>
+
+    <div class="customize-box" style="align-items:start;">
+      <form id="checkout-form">
+        <h3 style="margin-bottom:1rem;">Delivery Details</h3>
+
+        <div class="form-field">
+          <label for="co-name">Full Name *</label>
+          <input type="text" id="co-name" required placeholder="e.g., Fatima Noor" />
+        </div>
+
+        <div class="form-field">
+          <label for="co-phone">Mobile / WhatsApp Number *</label>
+          <input type="tel" id="co-phone" required placeholder="03XX-XXXXXXX" />
+        </div>
+
+        <div class="form-field">
+          <label for="co-city">City *</label>
+          <input type="text" id="co-city" list="pk-cities" required placeholder="Lahore, Karachi, Islamabad..." />
+          <datalist id="pk-cities">
+            <option value="Lahore"></option>
+            <option value="Karachi"></option>
+            <option value="Islamabad"></option>
+            <option value="Rawalpindi"></option>
+            <option value="Faisalabad"></option>
+            <option value="Multan"></option>
+            <option value="Peshawar"></option>
+            <option value="Quetta"></option>
+            <option value="Sialkot"></option>
+            <option value="Gujranwala"></option>
+          </datalist>
+        </div>
+
+        <div class="form-field">
+          <label for="co-address">Complete Delivery Address *</label>
+          <textarea id="co-address" rows="3" required placeholder="House #, Street, Area, Landmark"></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="co-location">Location / Nearby Landmark (Optional)</label>
+          <input type="text" id="co-location" placeholder="e.g., Near XYZ Mall, Gulberg" />
+        </div>
+
+        <div class="gift-box-panel">
+          <label style="display:flex; align-items:center; gap:0.5rem; font-weight:600; cursor:pointer;">
+            <input type="checkbox" id="co-gift" />
+            Add Gift Packing &amp; Card (+ Rs. 250)
+          </label>
+          <textarea id="co-gift-msg" rows="2" placeholder="Optional gift card message..." style="margin-top:0.65rem; display:none;"></textarea>
+        </div>
+
+        <div style="background:var(--blush); border:1px solid var(--gold-light); border-radius:14px; padding:1rem; margin:1rem 0;">
+          <h3 style="font-size:1.1rem; margin-bottom:0.75rem;">Payment Method</h3>
+          <div class="form-field" style="margin-bottom:0.75rem;">
+            <label for="co-payment">Select Payment Method *</label>
+            <select id="co-payment" required>
+              <option value="EasyPaisa">EasyPaisa</option>
+              <option value="JazzCash">JazzCash</option>
+            </select>
+          </div>
+
+          <div id="payment-details" style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:0.9rem; margin-bottom:0.85rem; font-size:0.92rem; line-height:1.7;">
+            <div><strong>Account Name:</strong> <span id="pay-name">-</span></div>
+            <div><strong>Account Number:</strong> <span id="pay-number">Not set by admin yet</span></div>
+            <div style="color:var(--muted); margin-top:0.35rem;" id="pay-note"></div>
+          </div>
+
+          <div class="form-field" style="margin-bottom:0;">
+            <label for="co-tx">Transaction ID (Required) *</label>
+            <input type="text" id="co-tx" required placeholder="Enter Easypaisa/JazzCash Transaction ID" />
+            <small style="color:var(--muted);">Payment karne ke baad transaction ID yahan enter karein.</small>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; font-size:1rem;">
+          Confirm Order
+        </button>
+        <p id="checkout-error" style="color:#b91c1c; margin-top:0.75rem; min-height:1.2em;"></p>
+      </form>
+
+      <div id="order-summary-box" style="background:var(--cream-soft); padding:1.5rem; border-radius:18px; border:1px solid var(--border);">
+        <h3 style="margin-bottom:1rem;">Order Summary</h3>
+        <div id="co-items"></div>
+        <hr style="border:none; border-top:1px solid var(--border); margin:1rem 0;" />
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:1.15rem;">
+          <span>Total Payable:</span>
+          <span id="co-total">Rs. 0</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        &copy; 2026 AIRA STUDIO Pakistan. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('mobile-toggle').addEventListener('click', ()=> document.getElementById('nav-menu').classList.toggle('open'));
+  </script>
+  <script src="/js/checkout.js"></script>
+  <script src="/js/secret-admin.js"></script>
+  <script src="/js/background-fx.js"></script>
+</body>
+</html>

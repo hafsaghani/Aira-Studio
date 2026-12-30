@@ -1,0 +1,202 @@
+/* ============================================================
+   AIRA STUDIO — Soft animated background & secret tap effects
+   ============================================================ */
+
+/* Fixed aurora canvas behind all content */
+.aira-bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(125deg, #FFF9F7 0%, #FCEBEF 35%, #FFF5EA 70%, #FFF9F7 100%);
+  background-size: 220% 220%;
+  animation: airaGradientDrift 26s ease-in-out infinite;
+}
+
+.aira-aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.28;
+  will-change: transform;
+  transition: opacity 0.6s ease;
+}
+.aira-aurora.a1 {
+  width: 42vw; height: 42vw;
+  min-width: 300px; min-height: 300px;
+  top: -12vw; left: -10vw;
+  background: radial-gradient(circle, rgba(248, 193, 207, 0.6), rgba(248, 225, 231, 0) 70%);
+  animation: airaBlobFloatA 22s ease-in-out infinite;
+}
+.aira-aurora.a2 {
+  width: 38vw; height: 38vw;
+  min-width: 280px; min-height: 280px;
+  bottom: -14vw; right: -8vw;
+  background: radial-gradient(circle, rgba(228, 206, 156, 0.5), rgba(255, 244, 224, 0) 70%);
+  animation: airaBlobFloatB 26s ease-in-out infinite;
+}
+.aira-aurora.a3 {
+  width: 30vw; height: 30vw;
+  min-width: 230px; min-height: 230px;
+  top: 36%; left: 46%;
+  background: radial-gradient(circle, rgba(192, 128, 129, 0.28), rgba(248, 225, 231, 0) 70%);
+  animation: airaBlobFloatC 30s ease-in-out infinite;
+}
+
+#aira-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Very soft scroll glow */
+.aira-scroll-flash {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 60%, rgba(201, 162, 75, 0.1), rgba(192, 128, 129, 0.07) 45%, transparent 72%);
+  transition: opacity 0.5s ease-out;
+}
+.aira-scroll-flash.active { opacity: 1; }
+
+@keyframes airaGradientDrift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes airaBlobFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(4vw, 4vh, 0) scale(1.08); }
+}
+@keyframes airaBlobFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.03); }
+  50%      { transform: translate3d(-5vw, -4vh, 0) scale(0.95); }
+}
+@keyframes airaBlobFloatC {
+  0%, 100% { transform: translate3d(-2vw, 0, 0) scale(0.96); }
+  50%      { transform: translate3d(3vw, -5vh, 0) scale(1.08); }
+}
+
+/* Gentle scroll reveal for content */
+.aira-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.aira-reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   Secret 5-tap logo animation (soft)
+   ============================================================ */
+.logo-link { position: relative; isolation: isolate; }
+
+.logo-link.tap-pulse .brand-logo,
+.logo-link.tap-pulse .brand-wordmark {
+  animation: airaLogoTap 0.38s ease-out;
+}
+
+.logo-link[data-tap-charge="1"] .brand-logo,
+.logo-link[data-tap-charge="2"] .brand-logo,
+.logo-link[data-tap-charge="3"] .brand-logo,
+.logo-link[data-tap-charge="4"] .brand-logo {
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+.logo-link[data-tap-charge="1"] .brand-logo { filter: drop-shadow(0 4px 10px rgba(192,128,129,0.18)) drop-shadow(0 0 5px rgba(201,162,75,0.3)); }
+.logo-link[data-tap-charge="2"] .brand-logo { filter: drop-shadow(0 4px 10px rgba(192,128,129,0.2)) drop-shadow(0 0 9px rgba(201,162,75,0.45)); }
+.logo-link[data-tap-charge="3"] .brand-logo { filter: drop-shadow(0 4px 10px rgba(192,128,129,0.22)) drop-shadow(0 0 12px rgba(201,162,75,0.6)); transform: scale(1.02); }
+.logo-link[data-tap-charge="4"] .brand-logo { filter: drop-shadow(0 4px 10px rgba(192,128,129,0.25)) drop-shadow(0 0 16px rgba(201,162,75,0.75)); transform: scale(1.04); }
+
+@keyframes airaLogoTap {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(0.95); }
+  75%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+/* Soft ripple ring emitted from each tap */
+.aira-tap-ripple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border: 1.5px solid rgba(201, 162, 75, 0.45);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  animation: airaRipple 0.7s ease-out forwards;
+}
+@keyframes airaRipple {
+  0%   { transform: scale(0.5); opacity: 0.65; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+/* 5 small gold progress dots under logo while tapping */
+.aira-tap-dots {
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 5px;
+  pointer-events: none;
+  z-index: 2;
+}
+.aira-tap-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(201, 162, 75, 0.22);
+  transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+.aira-tap-dots i.lit {
+  background: rgba(201, 162, 75, 0.85);
+  transform: scale(1.2);
+  box-shadow: 0 0 5px rgba(201, 162, 75, 0.5);
+}
+
+/* Soft unlock veil before admin redirect */
+.aira-unlock-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 249, 247, 0.92), rgba(248, 225, 231, 0.7) 45%, rgba(201, 162, 75, 0.18) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: airaFlashIn 0.65s ease forwards;
+}
+.aira-unlock-flash span {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.65rem;
+  letter-spacing: 5px;
+  color: var(--rose-dark);
+  animation: airaUnlockText 0.65s ease forwards;
+}
+@keyframes airaFlashIn {
+  0%   { opacity: 0; }
+  40%  { opacity: 1; }
+  100% { opacity: 1; }
+}
+@keyframes airaUnlockText {
+  0%   { opacity: 0; transform: translateY(10px); }
+  45%  { opacity: 0.95; transform: translateY(0); }
+  100% { opacity: 0.95; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aira-bg-stage, .aira-aurora { animation: none !important; }
+  .aira-reveal { opacity: 1; transform: none; transition: none; }
+}

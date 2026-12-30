@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop | AIRA STUDIO</title>
+  <meta name="description" content="Browse all custom printed products by AIRA STUDIO. Phone covers, hoodies, mugs, tote bags and gift sets with EasyPaisa / JazzCash in Pakistan." />
+  <link rel="icon" type="image/png" href="/images/aira-logo.png" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/effects.css" />
+</head>
+<body>
+  <div class="top-bar"><span>Nationwide Delivery</span> &nbsp;|&nbsp; EasyPaisa &amp; JazzCash Payments Available Across Pakistan</div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-grid">
+        <div>
+          <button class="mobile-toggle" id="mobile-toggle" aria-label="Menu">&#9776;</button>
+          <ul class="nav-menu" id="nav-menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/shop.html" class="active">Shop</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <a href="/" class="logo-link" aria-label="AIRA STUDIO home">
+          <img src="/images/aira-logo.png" alt="AIRA STUDIO Logo" class="brand-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <div class="brand-wordmark" style="display:none;">AIRA STUDIO<small>CUSTOM PRINTED GIFTS</small></div>
+        </a>
+        <div class="header-icons">
+          <button class="icon-action" id="wishlist-open" title="Wishlist">Wishlist <span class="badge" id="wishlist-count">0</span></button>
+          <button class="icon-action" id="cart-open" title="Cart">Cart <span class="badge" id="cart-count">0</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">The Collection</span>
+      <h1>Shop All Products</h1>
+      <p>Personalized gifts made to order. Pick a product, upload your photo, add your name, and we’ll handle the rest.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="shop-layout">
+        <aside class="filter-panel">
+          <h3>Filter</h3>
+          <div class="filter-group">
+            <label for="shop-search">Search</label>
+            <input type="text" id="shop-search" placeholder="Search products..." />
+          </div>
+          <div class="filter-group">
+            <label>Category</label>
+            <div class="filter-chips" id="category-chips">
+              <button class="chip active" data-cat="All">All</button>
+              <button class="chip" data-cat="Phone Covers">Phone Covers</button>
+              <button class="chip" data-cat="Hoodies">Hoodies</button>
+              <button class="chip" data-cat="T-Shirts">T-Shirts</button>
+              <button class="chip" data-cat="Mugs">Mugs</button>
+              <button class="chip" data-cat="Water Bottles">Water Bottles</button>
+              <button class="chip" data-cat="Tote Bags">Tote Bags</button>
+              <button class="chip" data-cat="Gift Hampers">Gift Hampers</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label for="shop-sort">Sort by</label>
+            <select id="shop-sort">
+              <option value="default">Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="name">Name</option>
+            </select>
+          </div>
+          <div class="filter-group" style="margin-bottom:0;">
+            <label style="display:flex; align-items:center; gap:8px; text-transform:none; letter-spacing:0; font-size:0.9rem; color:var(--text); font-weight:500;">
+              <input type="checkbox" id="shop-couple" style="width:auto;" /> Couple / Matching only
+            </label>
+          </div>
+        </aside>
+
+        <div>
+          <div class="shop-toolbar">
+            <p id="shop-count">Loading products...</p>
+            <a href="/checkout.html" class="btn btn-outline" style="padding:0.6rem 1rem; font-size:0.85rem;">Go to Checkout</a>
+          </div>
+          <div class="products-grid" id="shop-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo-box">
+          <img src="/images/aira-logo.png" alt="AIRA STUDIO Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';" />
+          <div class="brand-wordmark" style="display:none;">AIRA STUDIO<small>CUSTOM PRINTED GIFTS</small></div>
+          <p>Custom printed phone covers, hoodies, mugs, tote bags and gifts &mdash; made personal and delivered across Pakistan.</p>
+        </div>
+        <div class="footer-col"><h4>Shop</h4><ul class="footer-links"><li><a href="/shop.html">All Products</a></li><li><a href="/shop.html?category=Phone%20Covers">Phone Covers</a></li><li><a href="/shop.html?category=Hoodies">Hoodies</a></li><li><a href="/shop.html?category=Mugs">Mugs</a></li></ul></div>
+        <div class="footer-col"><h4>Company</h4><ul class="footer-links"><li><a href="/about.html">About Us</a></li><li><a href="/faq.html">FAQs &amp; Delivery</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/admin.html">Admin</a></li></ul></div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul class="footer-links">
+            <li><a id="footer-wa" href="https://wa.me/923001234567" target="_blank">WhatsApp</a></li>
+            <li id="footer-phone">Phone: +92 300 1234567</li>
+            <li id="footer-location">Pakistan</li>
+            <li><a id="footer-ig" href="https://instagram.com" target="_blank" style="display:none;">Instagram</a></li>
+            <li><a id="footer-tk" href="https://tiktok.com" target="_blank" style="display:none;">TikTok</a></li>
+            <li><a id="footer-fb" href="https://facebook.com" target="_blank" style="display:none;">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 AIRA STUDIO Pakistan. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="cart-drawer">
+    <div class="drawer">
+      <div class="drawer-head"><h3>Your Cart</h3><button class="icon-action" id="cart-close">Close</button></div>
+      <div class="drawer-items" id="cart-items"></div>
+      <div style="border-top: 1px solid var(--border); padding-top: 1rem;">
+        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:1rem;"><span>Subtotal:</span><span id="cart-subtotal">Rs. 0</span></div>
+        <a href="/checkout.html" class="btn btn-primary" style="width:100%;">Proceed to Checkout</a>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-backdrop" id="wishlist-drawer">
+    <div class="drawer">
+      <div class="drawer-head"><h3>Your Wishlist</h3><button class="icon-action" id="wishlist-close">Close</button></div>
+      <div class="drawer-items" id="wishlist-items"></div>
+    </div>
+  </div>
+
+  <script src="/js/shop.js"></script>
+  <script src="/js/secret-admin.js"></script>
+  <script src="/js/background-fx.js"></script>
+</body>
+</html>

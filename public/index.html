@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIRA STUDIO | Custom Printed Gifts</title>
+  <meta name="description" content="AIRA STUDIO — custom printed gifts, personalized with your photo and name. EasyPaisa & JazzCash across Pakistan." />
+  <link rel="icon" type="image/png" href="/images/aira-logo.png" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/effects.css" />
+</head>
+<body>
+
+  <div class="top-bar">
+    <span>Nationwide Delivery</span> &nbsp;|&nbsp; EasyPaisa &amp; JazzCash
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-grid">
+        <div>
+          <button class="mobile-toggle" id="mobile-toggle" aria-label="Menu">&#9776;</button>
+          <ul class="nav-menu" id="nav-menu">
+            <li><a href="/" class="active">Home</a></li>
+            <li><a href="/shop.html">Shop</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <a href="/" class="logo-link" aria-label="AIRA STUDIO home">
+          <img src="/images/aira-logo.png" alt="AIRA STUDIO Logo" class="brand-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <div class="brand-wordmark" style="display:none;">AIRA STUDIO<small>CUSTOM PRINTED GIFTS</small></div>
+        </a>
+
+        <div class="header-icons">
+          <button class="icon-action" id="search-toggle" title="Search">Search</button>
+          <button class="icon-action" id="wishlist-open" title="Wishlist">
+            Wishlist <span class="badge" id="wishlist-count">0</span>
+          </button>
+          <button class="icon-action" id="cart-open" title="Shopping Cart">
+            Cart <span class="badge" id="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-bar-wrap" id="search-wrap">
+        <input type="text" id="search-input" class="search-input" placeholder="Search products..." />
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-tag">AIRA STUDIO</span>
+        <h1>Made Personal.<br><span>Made for You.</span></h1>
+        <p class="hero-sub">
+          Custom printed gifts with your photo and name. Choose a product, personalize it, and order with EasyPaisa or JazzCash.
+        </p>
+        <div class="hero-actions">
+          <a href="/shop.html" class="btn btn-primary">Shop Collection</a>
+          <a href="#customize" class="btn btn-outline">Customize</a>
+        </div>
+      </div>
+      <div class="hero-logo-card">
+        <img src="/images/aira-logo.png" alt="AIRA STUDIO" />
+        <p>Custom Prints &amp; Thoughtful Gifts</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:1.75rem; padding-bottom:1rem;">
+    <div class="container">
+      <div class="stats-strip">
+        <div class="stat-pill"><div class="num" id="stat-visits">0</div><div class="lbl">Customer Visits</div></div>
+        <div class="stat-pill"><div class="num" id="stat-products">0</div><div class="lbl">Products</div></div>
+        <div class="stat-pill"><div class="num" id="stat-orders">0</div><div class="lbl">Orders Placed</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:1.5rem;">
+    <div class="container">
+      <div class="section-head">
+        <h2>Shop by Category</h2>
+      </div>
+      <div class="category-chips-row">
+        <a class="category-chip" href="/shop.html?category=Phone%20Covers" style="--cat:#C08081;">Phone Covers</a>
+        <a class="category-chip" href="/shop.html?category=Hoodies" style="--cat:#8E5D5D;">Hoodies</a>
+        <a class="category-chip" href="/shop.html?category=T-Shirts" style="--cat:#D9A0A8;">T-Shirts</a>
+        <a class="category-chip" href="/shop.html?category=Mugs" style="--cat:#C9A24B;">Mugs</a>
+        <a class="category-chip" href="/shop.html?category=Water%20Bottles" style="--cat:#9DB4B0;">Water Bottles</a>
+        <a class="category-chip" href="/shop.html?category=Tote%20Bags" style="--cat:#BFA88A;">Tote Bags</a>
+        <a class="category-chip" href="/shop.html?category=Gift%20Hampers" style="--cat:#A9762F;">Gift Hampers</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="bestsellers">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="catalog-heading">Our Products</h2>
+        <div style="margin-top:1rem; display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-outline" id="show-all-btn" style="padding:0.6rem 1.2rem; font-size:0.88rem;">View All</button>
+          <a href="/shop.html" class="btn btn-primary" style="padding:0.6rem 1.2rem; font-size:0.88rem;">Open Shop</a>
+        </div>
+      </div>
+      <div class="products-grid" id="bestsellers-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="customize">
+    <div class="container">
+      <div class="section-head">
+        <h2>Preview Your Custom Print</h2>
+        <p>Upload your photo and add a name to preview before ordering.</p>
+      </div>
+
+      <div class="customize-box">
+        <div>
+          <label class="upload-dropzone" for="studio-photo-input">
+            <strong>Click to upload your photo</strong><br />
+            <small style="color: var(--muted);">PNG, JPG or WEBP</small>
+            <input type="file" id="studio-photo-input" accept="image/*" hidden />
+          </label>
+          <div class="form-field">
+            <label for="studio-name-input">Your name / text</label>
+            <input type="text" id="studio-name-input" placeholder="e.g., Aira" maxlength="24" />
+          </div>
+          <a href="/shop.html" class="btn btn-primary" style="margin-top:0.5rem;">Choose a Product</a>
+        </div>
+
+        <div class="simple-preview">
+          <img id="preview-photo-img" src="" alt="Your preview" style="display:none;" />
+          <div id="preview-empty">Your photo preview will appear here</div>
+          <div id="preview-name" class="mockup-name">Your Name</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <h2>Customer Reviews</h2>
+      </div>
+      <div class="reviews-grid" id="reviews-grid"></div>
+
+      <div class="contact-wrap" style="margin-top:2rem; max-width:760px;">
+        <h3 style="margin-bottom:0.75rem;">Leave a Review</h3>
+        <form id="review-form">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+            <div class="form-field">
+              <label for="r-name">Your Name</label>
+              <input type="text" id="r-name" required placeholder="Your name" />
+            </div>
+            <div class="form-field">
+              <label for="r-city">City</label>
+              <input type="text" id="r-city" placeholder="Your city" />
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+            <div class="form-field">
+              <label for="r-product">Product / Category</label>
+              <input type="text" id="r-product" placeholder="e.g., Phone Cover" />
+            </div>
+            <div class="form-field">
+              <label for="r-rating">Rating</label>
+              <select id="r-rating">
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Good</option>
+                <option value="3">3 - Average</option>
+                <option value="2">2 - Poor</option>
+                <option value="1">1 - Bad</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="r-comment">Your Review</label>
+            <textarea id="r-comment" rows="3" required placeholder="Share your experience..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Review</button>
+          <p id="review-status" style="margin-top:0.75rem; font-weight:600; color:var(--btn); min-height:1.2em;"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <h2>Contact Us</h2>
+        <p>Send us a message about an order or customization.</p>
+      </div>
+      <form class="contact-wrap" id="contact-form">
+        <div class="form-field">
+          <label for="c-name">Your Name</label>
+          <input type="text" id="c-name" required placeholder="Your name" />
+        </div>
+        <div class="form-field">
+          <label for="c-phone">WhatsApp / Phone Number</label>
+          <input type="tel" id="c-phone" required placeholder="03XX-XXXXXXX" />
+        </div>
+        <div class="form-field">
+          <label for="c-msg">Your Message</label>
+          <textarea id="c-msg" rows="3" required placeholder="Tell us what you need..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+        <p id="contact-status" style="margin-top: 0.75rem; font-weight: 600; color: #1f5c35;"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-logo-box">
+          <img src="/images/aira-logo.png" alt="AIRA STUDIO Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';" />
+          <div class="brand-wordmark" style="display:none;">AIRA STUDIO<small>CUSTOM PRINTED GIFTS</small></div>
+          <p>Custom printed gifts, made personal and delivered across Pakistan.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul class="footer-links">
+            <li><a href="/shop.html">All Products</a></li>
+            <li><a href="/shop.html?category=Phone%20Covers">Phone Covers</a></li>
+            <li><a href="/shop.html?category=Hoodies">Hoodies</a></li>
+            <li><a href="/shop.html?category=Mugs">Mugs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Info</h4>
+          <ul class="footer-links">
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/faq.html">FAQs</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul class="footer-links">
+            <li><a id="footer-wa" href="#" target="_blank">WhatsApp</a></li>
+            <li id="footer-phone"></li>
+            <li id="footer-location"></li>
+            <li><a id="footer-ig" href="https://instagram.com" target="_blank" style="display:none;">Instagram</a></li>
+            <li><a id="footer-tk" href="https://tiktok.com" target="_blank" style="display:none;">TikTok</a></li>
+            <li><a id="footer-fb" href="https://facebook.com" target="_blank" style="display:none;">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 AIRA STUDIO. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="cart-drawer">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3>Your Cart</h3>
+        <button class="icon-action" id="cart-close">Close</button>
+      </div>
+      <div class="drawer-items" id="cart-items"></div>
+      <div style="border-top: 1px solid var(--border); padding-top: 1rem;">
+        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:1rem;">
+          <span>Subtotal:</span>
+          <span id="cart-subtotal">Rs. 0</span>
+        </div>
+        <a href="/checkout.html" class="btn btn-primary" style="width:100%;">Proceed to Checkout</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="wishlist-drawer">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3>Your Wishlist</h3>
+        <button class="icon-action" id="wishlist-close">Close</button>
+      </div>
+      <div class="drawer-items" id="wishlist-items"></div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/secret-admin.js"></script>
+  <script src="/js/background-fx.js"></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store Admin | AIRA STUDIO</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+    :root {
+      --bg: #FFF9F7;
+      --card: #ffffff;
+      --ink: #3B2A2A;
+      --muted: #7C6566;
+      --accent: #C08081;
+      --gold: #C9A24B;
+      --blush: #F8E1E7;
+      --border: #F0DCE1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Poppins", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    h1, h2, h3, h4, .brand { font-family: "Playfair Display", Georgia, serif; color: #3B2A2A; }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { font-size: 21px; letter-spacing: 2px; color: var(--accent); font-weight: 700; }
+    .btn {
+      background: var(--accent);
+      color: #FFF9F7;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: inherit;
+    }
+    .btn.secondary { background: var(--blush); color: #3B2A2A; border: 1px solid var(--gold); }
+    .btn.danger { background: #9b2c2c; }
+    .btn.small { padding: 6px 10px; font-size: 12px; }
+    .wrap { max-width: 1220px; margin: 24px auto; padding: 0 16px; }
+
+    /* Login */
+    #loginCard {
+      max-width: 420px;
+      margin: 64px auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 10px 28px rgba(192, 128, 129, 0.10);
+    }
+    label { display: block; font-size: 13px; margin: 12px 0 5px; color: var(--muted); }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .error { color: #b91c1c; font-size: 13px; min-height: 18px; margin-top: 8px; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .grid-2 { display: grid; grid-template-columns: 390px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .checks { display: flex; gap: 16px; margin: 12px 0; font-size: 14px; flex-wrap: wrap; }
+    .checks label { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: var(--ink); }
+    .checks input { width: auto; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+    .thumb { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); background: var(--blush); }
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill { display: inline-block; padding: 3px 8px; border-radius: 999px; background: var(--blush); color: #8C5657; font-size: 11px; font-weight: 600; margin-right: 4px; }
+    .stats { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .stat .k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+    .stat .v { font-size: 24px; font-weight: 700; color: var(--accent); margin-top: 4px; }
+    @media (max-width: 1100px) { .stats { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+    @media (max-width: 700px) { .stats { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">AIRA STUDIO • ADMIN</div>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <a href="/" style="color:var(--accent); text-decoration:none; font-size:14px;">View Store</a>
+      <button id="logoutBtn" class="btn secondary small" style="display:none;">Logout</button>
+    </div>
+  </header>
+
+  <!-- Login Screen -->
+  <section id="loginCard">
+    <h2 style="margin:0 0 6px;">Admin Login</h2>
+    <p style="margin:0 0 14px; color:var(--muted); font-size:13px;">Authorized admin hi products, orders aur messages manage kar sakta hai.</p>
+    <form id="loginForm">
+      <label for="loginEmail">Admin Email</label>
+      <input id="loginEmail" type="email" required placeholder="Enter admin email" />
+
+      <label for="loginPassword">Password</label>
+      <div style="position:relative;">
+        <input id="loginPassword" type="password" required placeholder="••••••••" style="padding-right:42px;" />
+        <button type="button" id="togglePassword" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; font-size:14px; color:var(--muted); padding:4px;">👁️</button>
+      </div>
+
+      <button type="submit" class="btn" style="width:100%; margin-top:16px;">Login to Dashboard</button>
+      <div id="loginError" class="error"></div>
+    </form>
+  </section>
+
+  <!-- Protected Dashboard -->
+  <main id="dashboard" class="wrap" style="display:none;">
+    <div class="stats">
+      <div class="stat"><div class="k">Visits</div><div class="v" id="statVisits">0</div></div>
+      <div class="stat"><div class="k">Total Orders</div><div class="v" id="statOrders">0</div></div>
+      <div class="stat"><div class="k">Pending</div><div class="v" id="statPending">0</div></div>
+      <div class="stat"><div class="k">Completed</div><div class="v" id="statCompleted">0</div></div>
+      <div class="stat"><div class="k">Cancelled</div><div class="v" id="statCancelled">0</div></div>
+      <div class="stat"><div class="k">Revenue</div><div class="v" id="statRevenue">Rs. 0</div></div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="products">Products</button>
+      <button class="tab-btn" data-tab="orders">Orders</button>
+      <button class="tab-btn" data-tab="messages">Messages</button>
+      <button class="tab-btn" data-tab="settings">Settings</button>
+    </div>
+
+    <!-- Products Tab -->
+    <section id="tab-products" class="grid-2">
+      <div class="card">
+        <h3 id="formTitle" style="margin-top:0;">Add New Product</h3>
+        <form id="productForm">
+          <input type="hidden" id="editProductId" />
+
+          <label for="prodName">Product Name</label>
+          <input id="prodName" required placeholder="e.g. Pearl Floral Phone Cover" />
+
+          <label for="prodCategory">Category</label>
+          <select id="prodCategory" required>
+            <option value="Phone Covers">Phone Covers</option>
+            <option value="Hoodies">Hoodies</option>
+            <option value="Mugs">Mugs</option>
+            <option value="Tote Bags">Tote Bags</option>
+            <option value="T-Shirts">T-Shirts</option>
+            <option value="Gift Items">Gift Items</option>
+            <option value="Water Bottles">Water Bottles</option>
+            <option value="Gift Hampers">Gift Hampers</option>
+          </select>
+
+          <label for="prodOptionsType">Customization Type</label>
+          <select id="prodOptionsType">
+            <option value="mobile">Mobile Model (Phone Covers)</option>
+            <option value="size">Size (Hoodies/T-Shirts)</option>
+            <option value="mug">Mug Options</option>
+            <option value="tote">Tote Options</option>
+            <option value="bottle">Bottle Size</option>
+            <option value="gift">Gift Hamper Size</option>
+          </select>
+
+          <label for="prodPrice">Price (PKR)</label>
+          <input id="prodPrice" type="number" min="1" required placeholder="1499" />
+
+          <label for="prodImageUrl">Image URL (or upload below)</label>
+          <input id="prodImageUrl" placeholder="/api/art/cover-floral" />
+
+          <label for="prodImageFile">Upload Product Photo</label>
+          <input id="prodImageFile" type="file" accept=".png,.jpg,.jpeg,.webp" />
+
+          <label for="prodDesc">Description</label>
+          <textarea id="prodDesc" rows="3" placeholder="Custom aesthetic print, EasyPaisa/JazzCash available..."></textarea>
+
+          <div class="checks">
+            <label><input type="checkbox" id="prodCouple" /> Couple Set</label>
+            <label><input type="checkbox" id="prodBestseller" /> Bestseller</label>
+          </div>
+
+          <div style="display:flex; gap:8px;">
+            <button type="submit" class="btn" id="saveProductBtn" style="flex:1;">Save Product</button>
+            <button type="button" class="btn secondary" id="cancelEditBtn" style="display:none;">Cancel</button>
+          </div>
+          <div id="productMsg" class="error"></div>
+        </form>
+      </div>
+
+      <div class="card" style="overflow-x:auto;">
+        <h3 style="margin-top:0;">Store Products</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Img</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="productsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Orders Tab -->
+    <section id="tab-orders" class="card" style="display:none; overflow-x:auto;">
+      <h3 style="margin-top:0;">Customer Orders</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Customer</th>
+            <th>Custom Items</th>
+            <th>Payment</th>
+            <th>Total</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="ordersBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Messages Tab -->
+    <section id="tab-messages" class="card" style="display:none; overflow-x:auto;">
+      <h3 style="margin-top:0;">Bulk Order & Help Messages</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Message</th>
+          </tr>
+        </thead>
+        <tbody id="messagesBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Settings Tab -->
+    <section id="tab-settings" class="card" style="display:none;">
+      <h3 style="margin-top:0;">Store & Payment Settings</h3>
+      <p style="color:var(--muted); margin-bottom:14px; font-size:13px;">Yahan se EasyPaisa/JazzCash account, store phone aur location set karein. Ye checkout page par show honge.</p>
+      <form id="settingsForm" style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div>
+          <label for="setStorePhone">Store Phone Number</label>
+          <input id="setStorePhone" placeholder="+92 300 1234567" />
+        </div>
+        <div>
+          <label for="setStoreLocation">Store Location</label>
+          <input id="setStoreLocation" placeholder="Lahore, Pakistan" />
+        </div>
+        <div>
+          <label for="setEasypaisaName">EasyPaisa Account Name</label>
+          <input id="setEasypaisaName" placeholder="Account holder name" />
+        </div>
+        <div>
+          <label for="setEasypaisaAccount">EasyPaisa Account Number</label>
+          <input id="setEasypaisaAccount" placeholder="03XXXXXXXXX" />
+        </div>
+        <div>
+          <label for="setJazzcashName">JazzCash Account Name</label>
+          <input id="setJazzcashName" placeholder="Account holder name" />
+        </div>
+        <div>
+          <label for="setJazzcashAccount">JazzCash Account Number</label>
+          <input id="setJazzcashAccount" placeholder="03XXXXXXXXX" />
+        </div>
+        <div>
+          <label for="setInstagramAccount">Instagram Account Link</label>
+          <input id="setInstagramAccount" placeholder="https://instagram.com/airastudio.pk" />
+        </div>
+        <div>
+          <label for="setTiktokAccount">TikTok Account Link</label>
+          <input id="setTiktokAccount" placeholder="https://tiktok.com/@airastudio" />
+        </div>
+        <div>
+          <label for="setFacebookAccount">Facebook Account Link</label>
+          <input id="setFacebookAccount" placeholder="https://facebook.com/airastudio" />
+        </div>
+        <div style="grid-column:1/-1;">
+          <label for="setPaymentNote">Payment Note (checkout par dikhega)</label>
+          <textarea id="setPaymentNote" rows="2" placeholder="Payment instructions for customers..."></textarea>
+        </div>
+        <div style="grid-column:1/-1; display:flex; gap:10px; align-items:center;">
+          <button type="submit" class="btn">Save Settings</button>
+          <span id="settingsMsg" style="font-size:13px; color:#15803d;"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
