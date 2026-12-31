@@ -5,22 +5,12 @@ const initSqlJs = require("sql.js");
 const dbPath = path.join(__dirname, "aira_studio.db");
 let sqlDb = null;
 let readyPromise = null;
-let pendingSave = false;
+let inTransaction = false;
 
 function saveDb() {
-  if (!sqlDb) return;
-  try {
-    const data = sqlDb.export();
-    fs.writeFileSync(dbPath, Buffer.from(data));
-    pendingSave = false;
-  } catch (err) {
-    if (/busy|locked|transaction/i.test(err.message || "")) {
-      // Active transaction: skip export now; COMMIT/ROLLBACK will flush via db.exec()
-      pendingSave = true;
-      return;
-    }
-    throw err;
-  }
+  // sql.js export() closes and reopens the database, which would drop an open transaction
+  if (!sqlDb || inTransaction) return;
+  fs.writeFileSync(dbPath, Buffer.from(sqlDb.export()));
 }
 
 function normalizeParams(params) {
@@ -315,7 +305,8 @@ module.exports = {
   exec(sql) {
     if (!sqlDb) throw new Error("DB not initialized yet. Call await db.ready()");
     sqlDb.run(sql);
-    // Always attempt to flush after COMMIT/ROLLBACK (or standalone statements)
-    if (!/^\s*BEGIN/i.test(String(sql)) || pendingSave) saveDb();
+    if (/^\s*BEGIN/i.test(sql)) inTransaction = true;
+    else if (/^\s*(COMMIT|ROLLBACK)/i.test(sql)) inTransaction = false;
+    saveDb();
   }
 };
