@@ -165,13 +165,13 @@ app.use((req, res, next) => {
 const loginLimiter = (req, res, next) => {
   const ip = req.headers["x-forwarded-for"] || req.socket.remoteAddress || "unknown";
   const now = Date.now();
-  let attempt = loginAttempts.get(ip);
-  if (!attempt || now - attempt.startTime > 900000) {
-    attempt = { count: 1, startTime: now };
-    loginAttempts.set(ip, attempt);
+  const windowMs = 15 * 60 * 1000;
+  const entry = loginAttempts.get(ip);
+  if (!entry || now > entry.resetAt) {
+    loginAttempts.set(ip, { count: 1, resetAt: now + windowMs });
   } else {
-    attempt.count++;
-    if (attempt.count > 5) {
+    entry.count += 1;
+    if (entry.count > 5) {
       return res.status(429).json({ error: "Too many login attempts. Please try again after 15 minutes." });
     }
   }
