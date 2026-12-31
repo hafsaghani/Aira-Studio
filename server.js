@@ -512,6 +512,7 @@ app.post("/api/orders", async (req, res) => {
       db.exec("COMMIT");
 
       // Send WhatsApp Notification to Store Owner (WhatsApp API / wa.me link generation or direct console notice)
+      const s = getAllSettings();
       const waOwnerNumber = toWhatsappDigits(s && s.store_phone ? s.store_phone : process.env.WHATSAPP_NUMBER);
       const orderNotificationText = `🔔 *NEW ORDER RECEIVED - AIRA STUDIO*\n\n` +
         `📦 *Order Code:* ${orderCode}\n` +
