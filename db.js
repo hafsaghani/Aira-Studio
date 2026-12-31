@@ -2,7 +2,9 @@ const fs = require("fs");
 const path = require("path");
 const initSqlJs = require("sql.js");
 
-const dbPath = path.join(__dirname, "aira_studio.db");
+// On Railway the volume keeps data across deploys; locally it stays next to the code
+const dataDir = process.env.RAILWAY_VOLUME_MOUNT_PATH || __dirname;
+const dbPath = path.join(dataDir, "aira_studio.db");
 let sqlDb = null;
 let readyPromise = null;
 let inTransaction = false;
@@ -199,7 +201,7 @@ async function init() {
         {
           name: "Stainless Steel Couple Thermos Bottle",
           slug: "stainless-steel-couple-thermos-bottle",
-          category: "Bottles",
+          category: "Water Bottles",
           price: 1899,
           description: "Double-wall vacuum insulated 500ml steel bottle with LED temperature touch display and laser engraved names.",
           image: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80",
@@ -210,7 +212,7 @@ async function init() {
         {
           name: "Luxury Romantic Gift Box",
           slug: "luxury-romantic-gift-box",
-          category: "Gift Boxes",
+          category: "Gift Hampers",
           price: 4499,
           description: "A complete hamper including personalized mug, scented candles, custom greeting card, keychain, and imported chocolates.",
           image: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=800&q=80",

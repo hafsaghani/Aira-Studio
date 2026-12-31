@@ -15,7 +15,7 @@ const IS_PROD = process.env.NODE_ENV === "production";
 // ============================================================================
 const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "admin@airastudio.com").trim().toLowerCase();
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
-const ADMIN_SECRET = process.env.ADMIN_SECRET || crypto.randomBytes(32).toString("hex");
+const ADMIN_SECRET = process.env.ADMIN_SECRET || process.env.JWT_SECRET || crypto.randomBytes(32).toString("hex");
 const TOKEN_TTL_SECONDS = 60 * 60 * 24; // 24 hours
 const ADMIN_COOKIE_NAME = "aira_admin_session";
 
@@ -130,7 +130,7 @@ function toSlug(text) {
 // ============================================================================
 // Directories & Middleware
 // ============================================================================
-const uploadsDir = path.join(__dirname, "uploads");
+const uploadsDir = path.join(process.env.RAILWAY_VOLUME_MOUNT_PATH || __dirname, "uploads");
 if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
 
 app.disable("x-powered-by");
