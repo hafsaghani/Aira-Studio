@@ -136,7 +136,7 @@ if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
 app.disable("x-powered-by");
 // Simple Built-in Firewall & Rate Limiter Middleware
 const requestCounts = new Map();
-const loginAttempts = new Map();
+
 
 app.use((req, res, next) => {
   const ip = req.headers["x-forwarded-for"] || req.socket.remoteAddress || "unknown";
